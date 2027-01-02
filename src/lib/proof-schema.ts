@@ -39,7 +39,7 @@ export function proofRecordErrors(value: unknown): string[] {
       typeof auth.value !== 'string' || !/^\d{1,78}$/.test(auth.value) || BigInt(auth.value) >= 2n ** 256n ||
       typeof auth.nonce !== 'string' || !hash.test(auth.nonce) ||
       !Number.isSafeInteger(auth.validAfter) || !Number.isSafeInteger(auth.validBefore) ||
-      (auth.validAfter as number) < 0 || (auth.validBefore as number) < (auth.validAfter as number))
+      (auth.validAfter as number) < 0 || (auth.validBefore as number) <= (auth.validAfter as number))
       errors.push('Invalid EIP-3009 authorization fields');
     else if (amountRawValid && ((auth.from as string).toLowerCase() !== (record.payerAddress as string).toLowerCase() ||
       (auth.to as string).toLowerCase() !== (record.payToAddress as string).toLowerCase() ||
